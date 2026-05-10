@@ -16,3 +16,20 @@ def get_mask_card_number(number_card: str) -> str:
     else:
         card_mask = f"{number_card[0:-12]} {number_card[-12:-10]}** **** {number_card[-4:]}\n"
         return card_mask
+
+
+def calculate_taxes(prices: list[float], tax_rate: float) -> list[float]:
+    """Функция вычисляет стоимость товаров с учётом налога."""
+
+    if tax_rate < 0:
+        raise ValueError('Неверный налоговый процент')
+
+    taxed_prices = []
+
+    for price in prices:
+        if price <= 0:
+            raise ValueError('Неверная цена')
+        tax = price * tax_rate / 100
+        taxed_prices.append(round(price + tax,2))
+
+    return taxed_prices

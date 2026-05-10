@@ -1,5 +1,25 @@
 import pytest
-from src.some import filter_by_currency, get_mask_card_number
+from src.some import filter_by_currency, get_mask_card_number, calculate_taxes
+
+
+@pytest.mark.parametrize(
+    "prices, taxes, expected_prices",
+        [
+            # ([100.99, 160.00, 94.0], -1, ValueError('Неверный налоговый процент')),
+            # ([100.99, 160.00, 0], 10, ValueError('Неверная цена')),
+            ([100.99, 160.00, 94.0], 10, [111.09, 176.0, 103.4])
+        ]
+)
+def test_calculate_taxes_tax_rate_error(prices, taxes, expected_prices):
+    """ """
+    # with pytest.raises(ValueError):
+    #     calculate_taxes(prices, taxes)
+    #
+    # with pytest.raises(ValueError):
+    #     calculate_taxes(prices, taxes)
+
+    assert calculate_taxes(prices, taxes) == expected_prices
+
 
 
 # используем параметризацию
