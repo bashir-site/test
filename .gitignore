@@ -6,6 +6,12 @@ __pycache__/
 # C extensions
 *.so
 
+# 1. Игнорировать все файлы и папки внутри config/
+htmlcov/*
+
+# 2. Но не игнорировать конкретный файл
+!htmlcov/index.html
+
 poetry.lock
 
 # Distribution / packaging
@@ -39,7 +45,6 @@ pip-log.txt
 pip-delete-this-directory.txt
 
 # Unit test / coverage reports
-#htmlcov/
 .tox/
 .nox/
 .coverage
